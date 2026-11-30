@@ -116,8 +116,8 @@ window.HV_INVENTORY = {
   pouches: {
     title: "Nicotine Pouches",
     items: [
-      { name: "Pablo Dark Cherry Gold Edition", meta: "17mg", pricing: [{ label: "1 Box", price: "£5" }, { label: "Pack of 4", price: "£15" }], saving: "Save £5" },
       { name: "Pablo Frosted Mint", meta: "50mg", pricing: [{ label: "1 Box", price: "£5" }, { label: "Pack of 4", price: "£15" }], saving: "Save £5" },
+      { name: "Pablo Dark Cherry Gold Edition", meta: "17mg", pricing: [{ label: "1 Box", price: "£5" }, { label: "Pack of 4", price: "£15" }], saving: "Save £5" },
       { name: "Pablo Gold Edition Passion Fruit", meta: "17mg", pricing: [{ label: "1 Box", price: "£5" }, { label: "Pack of 4", price: "£15" }], saving: "Save £5" },
       { name: "Pablo Gold Edition Grape Ice", meta: "17mg", pricing: [{ label: "1 Box", price: "£5" }, { label: "Pack of 4", price: "£15" }], saving: "Save £5" },
       { name: "Hayati Frosted Mint Nic Pouches", meta: "30mg", pricing: [{ label: "1 Box", price: "£5" }, { label: "Pack of 4", price: "£15" }], saving: "Save £5" },
