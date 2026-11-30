@@ -159,7 +159,6 @@ function renderCategory(key) {
   if (!category) return `<p class="empty-message">Nothing available right now.</p>`;
   if (category.type === "deals") return category.items.map(renderDeal).join("");
 
-  // Nicotine Pouches: group into Pablo + Hayati to reduce scrolling
   if (key === "pouches") {
     const groups = groupPouches(category.items || []);
     return [
@@ -223,9 +222,8 @@ function renderProduct(product) {
   else if (needsChoice) optionHint = "Tap to choose flavour";
   else if (hasPricing) optionHint = "Choose quantity";
 
-  // Small colour dots for kits so people instantly see there are options
   const colourDots = isColourChoice
-    ? `<span class="colour-dots" aria-hidden="true">${choices.map(() => `<i></i>`).join("")}</span>`
+    ? `<span class="colour-dots" aria-hidden="true">${choices.map(() => "<i></i>").join("")}</span>`
     : "";
 
   return `
@@ -285,9 +283,6 @@ function renderDeal(deal) {
   const displayName = deal.name;
   const prompts = escapeHtml((deal.prompts || []).join("||"));
   const visuals = dealVisuals(deal);
-  const components = Array.isArray(deal.components) && deal.components.length
-    ? deal.components
-    : [deal.subline ? `${deal.name} ${deal.subline}` : deal.name];
 
   const visualHtml = visuals.length
     ? `<div class="deal-visuals">${visuals.map(v => {
@@ -295,32 +290,35 @@ function renderDeal(deal) {
           .replace(/^\d+\s*×\s*/i, "")
           .replace(/Vaporesso\s+/i, "")
           .replace(/Elux Legend\s+/i, "")
-          .replace(/Nic Salts?/i, "Nic Salts");
+          .replace(/Nic Salts?/i, "Nic Salts")
+          .replace(/Pro 6\.0 Kit/i, "XROS Kit")
+          .replace(/XROS Pods/i, "XROS Pods");
         return `
         <div class="deal-visual">
-          ${v.image
-            ? `<img src="${v.image}" alt="" loading="lazy">`
-            : `<span class="deal-visual-fallback">${escapeHtml(shortLabel.charAt(0))}</span>`}
+          <div class="deal-visual-img">
+            ${v.image
+              ? `<img src="${v.image}" alt="" loading="lazy">`
+              : `<span class="deal-visual-fallback">${escapeHtml(shortLabel.charAt(0))}</span>`}
+            ${v.qty ? `<span class="deal-visual-qty">${escapeHtml(v.qty)}</span>` : ""}
+          </div>
           <span class="deal-visual-label">${escapeHtml(shortLabel)}</span>
-          ${v.qty ? `<span class="deal-visual-qty">${escapeHtml(v.qty)}</span>` : ""}
         </div>`;
       }).join("")}</div>`
     : "";
 
   return `
     <article class="deal-card">
-      <div class="deal-top">
+      <div class="deal-header">
         <div class="deal-copy">
           ${deal.bestValue ? `<span class="deal-best">Best Value</span>` : ""}
           <strong>${escapeHtml(deal.name)}</strong>
         </div>
         <div class="deal-value">
           <div class="deal-price">${escapeHtml(deal.price)}</div>
-          <small class="deal-saving">${escapeHtml(deal.saving || "Bundle")}</small>
+          ${deal.saving ? `<small class="deal-saving">${escapeHtml(deal.saving)}</small>` : ""}
         </div>
       </div>
       ${visualHtml}
-      <div class="deal-components">${components.map(component => `<span>${escapeHtml(component)}</span>`).join("")}</div>
       <button class="quick-add" type="button" data-add="${escapeHtml(displayName)}" data-price="${escapeHtml(deal.price)}" data-prompts="${prompts}">Add Bundle</button>
     </article>
   `;
@@ -358,12 +356,9 @@ function toggleCategory(section) {
       content.dataset.loaded = "true";
     }
     content.hidden = false;
-
     requestAnimationFrame(() => {
       const movedBy = button.getBoundingClientRect().top - anchorTop;
-      if (Math.abs(movedBy) > 1) {
-        window.scrollBy({ top: movedBy, behavior: "instant" });
-      }
+      if (Math.abs(movedBy) > 1) window.scrollBy({ top: movedBy, behavior: "instant" });
     });
   } else {
     content.hidden = true;
