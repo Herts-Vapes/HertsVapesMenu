@@ -80,9 +80,6 @@ button{cursor:pointer}
   display:grid;
   gap:14px;
   padding:16px;
-  border:1px solid rgba(255,255,255,.1);
-  border-radius:18px;
-  background:linear-gradient(180deg,#0c0c0c,#080808);
 }
 .deal-header{
   display:flex;
@@ -140,14 +137,12 @@ button{cursor:pointer}
   text-transform:uppercase;
   white-space:nowrap;
 }
-
-/* Horizontal visual strip */
 .deal-visuals{
   display:flex;
   justify-content:center;
   align-items:flex-start;
-  gap:8px;
-  padding:12px 8px;
+  gap:6px;
+  padding:14px 10px;
   border-radius:14px;
   background:rgba(255,255,255,.03);
   border:1px solid rgba(255,255,255,.06);
@@ -155,28 +150,28 @@ button{cursor:pointer}
 .deal-visual{
   display:grid;
   justify-items:center;
-  gap:6px;
+  gap:7px;
   text-align:center;
   flex:1 1 0;
   min-width:0;
-  max-width:100px;
+  max-width:110px;
 }
 .deal-visual-img{
   position:relative;
-  width:58px;
-  height:58px;
+  width:64px;
+  height:64px;
   display:grid;
   place-items:center;
 }
 .deal-visual-img img{
-  max-width:54px;
-  max-height:54px;
+  max-width:58px;
+  max-height:58px;
   object-fit:contain;
   filter:drop-shadow(0 6px 12px rgba(0,0,0,.4));
 }
 .deal-visual-fallback{
-  width:48px;
-  height:48px;
+  width:52px;
+  height:52px;
   border-radius:12px;
   background:rgba(255,255,255,.06);
   display:grid;
@@ -187,19 +182,19 @@ button{cursor:pointer}
 }
 .deal-visual-qty{
   position:absolute;
-  top:-4px;
-  right:-6px;
-  min-width:22px;
-  height:18px;
-  padding:0 5px;
+  top:-6px;
+  right:-8px;
+  min-width:28px;
+  height:22px;
+  padding:0 7px;
   border-radius:999px;
   background:var(--red);
   color:#fff;
-  font-size:10px;
+  font-size:12px;
   font-weight:950;
   display:grid;
   place-items:center;
-  box-shadow:0 2px 6px rgba(0,0,0,.35);
+  box-shadow:0 3px 8px rgba(0,0,0,.4);
   line-height:1;
 }
 .deal-visual-label{
@@ -223,7 +218,6 @@ button{cursor:pointer}
   color:#fff;
   font-weight:950;
 }
-
 
 /* ===== Kit colour dots ===== */
 .colour-dots{
