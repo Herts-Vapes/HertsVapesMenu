@@ -87,7 +87,7 @@ window.HV_INVENTORY = {
     items: [
       { name: "Lost Mary BM6000", price: "£10", meta: "8 flavours available", popular: true, flavours: ["Latte", "Triple Mango", "Cherry Cola", "Banana Volcano", "Summer Grape", "Blueberry Sour Raspberry", "Red Apple Ice", "Strawberry Watermelon"] },
       { name: "Hayati Dual Flavour 25000", price: "£15", meta: "6 flavour combinations", flavours: ["Kiwi Banana / Strawberry Banana", "Cherry Ice / Peach Mango", "Strawberry Ice / Strawberry Raspberry Ice", "Blueberry Cotton Candy / Raspberry Cotton Candy", "Grape Gummy Bear / Strawberry Gummy Bear", "Blueberry Raspberry / Mr Blue"] },
-      { name: "Hayati Pro Max 6000", price: "£10", meta: "7 flavours available", flavours: ["Peach Aura", "Strawberry Cranberry Cherry", "Blue Razz Gummy Bear", "Green Grape & Green Apple", "Strawberry Watermelon", "Mr Blue", "Strawberry Hubba Bubba"] },
+      { name: "Hayati Pro Max 6000", price: "£10", meta: "6 flavours available", flavours: ["Strawberry Cranberry Cherry", "Blue Razz Gummy Bear", "Green Grape & Green Apple", "Strawberry Watermelon", "Mr Blue", "Strawberry Hubba Bubba"] },
       { name: "SKE Crystal 600", price: "£5", meta: "5 flavours available", flavours: ["Lemon Lime", "Cherry Ice", "Mr Blue", "Blueberry Sour Raspberry", "Pineapple Peach Mango"] },
     ]
   },
