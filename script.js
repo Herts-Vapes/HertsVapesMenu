@@ -22,8 +22,8 @@ let cart = loadCart();
 
 const MAIN_CATEGORIES = [
   { key: "disposable", title: "Disposable Vapes", image: "lostmary.png.png" },
-  { key: "salts", title: "Nic Salts", image: "eluxnicsalt.png.png" },
   { key: "special", title: "Bundle Deals", image: "hayati25k.png.png" },
+  { key: "salts", title: "Nic Salts", image: "eluxnicsalt.png.png" },
   { key: "podsandkits", title: "Pods & Kits", image: "podkit.png.png" },
   { key: "pouches", title: "Nicotine Pouches", image: "pablopouch.png.png" }
 ];
@@ -123,10 +123,49 @@ function renderCategories() {
   `;
 }
 
+function groupPouches(items) {
+  const groups = { pablo: [], hayati: [], other: [] };
+  (items || []).forEach(item => {
+    const name = String(item.name || "").toLowerCase();
+    if (name.includes("pablo")) groups.pablo.push(item);
+    else if (name.includes("hayati")) groups.hayati.push(item);
+    else groups.other.push(item);
+  });
+  return groups;
+}
+
+function renderPouchGroup(title, items, imageHint) {
+  if (!items.length) return "";
+  const image = productImageFor(items[0].name) || imageHint || "";
+  return `
+    <div class="pouch-group">
+      <button class="pouch-group-button" type="button" aria-expanded="false">
+        ${image ? `<span class="product-image"><img src="${image}" alt="" loading="lazy"></span>` : ""}
+        <span class="product-copy">
+          <strong>${escapeHtml(title)}</strong>
+          <small>${items.length} flavour${items.length === 1 ? "" : "s"} · Tap to choose</small>
+        </span>
+        <span class="product-arrow" aria-hidden="true">⌄</span>
+      </button>
+      <div class="pouch-group-content" hidden>
+        ${items.map(renderProduct).join("")}
+      </div>
+    </div>
+  `;
+}
+
 function renderCategory(key) {
   const category = categoryData(key);
   if (!category) return `<p class="empty-message">Nothing available right now.</p>`;
   if (category.type === "deals") return category.items.map(renderDeal).join("");
+  if (key === "pouches") {
+    const groups = groupPouches(category.items);
+    return [
+      renderPouchGroup("Pablo", groups.pablo, "pablopouch.png.png"),
+      renderPouchGroup("Hayati", groups.hayati, "hayati-nic-pouch.png"),
+      ...groups.other.map(renderProduct)
+    ].join("");
+  }
   return category.items.map(renderProduct).join("");
 }
 
@@ -173,16 +212,26 @@ function renderProduct(product) {
   const image = productImageFor(product.name);
   const needsChoice = choices.length > 0;
   const hasPricing = Array.isArray(product.pricing) && product.pricing.length > 0;
+  const isColourChoice = Array.isArray(product.details) && product.details.length > 0;
   const meta = productMeta(product);
-  const optionHint = needsChoice ? "Tap to choose" : hasPricing ? "Tap an option below" : "";
+
+  let optionHint = "";
+  if (isColourChoice) optionHint = "Tap to choose colour";
+  else if (needsChoice) optionHint = "Tap to choose flavour";
+  else if (hasPricing) optionHint = "Choose quantity";
+
+  const colourDots = isColourChoice
+    ? `<span class="colour-dots" aria-hidden="true">${choices.map(() => "<i></i>").join("")}</span>`
+    : "";
+
   return `
-    <article class="product-card ${needsChoice ? "has-options" : ""} ${hasPricing ? "has-pricing" : ""}">
+    <article class="product-card ${needsChoice ? "has-options" : ""} ${hasPricing ? "has-pricing" : ""} ${isColourChoice ? "has-colours" : ""}">
       <button class="product-button" type="button" ${needsChoice ? "" : "disabled"} aria-expanded="false">
         ${image ? `<span class="product-image"><img src="${image}" alt="" loading="lazy"></span>` : ""}
         <span class="product-copy">
           ${product.popular ? `<span class="product-badge">Most Popular</span>` : ""}
           <strong>${escapeHtml(product.name)}</strong>
-          <small>${escapeHtml(meta)}</small>
+          <small>${escapeHtml(meta)}${colourDots}</small>
         </span>
         ${product.price ? `<span class="product-price">${escapeHtml(product.price)}</span>` : ""}
         ${optionHint ? `<span class="product-select-hint">${escapeHtml(optionHint)}</span>` : ""}
@@ -215,23 +264,69 @@ function renderPricing(product) {
   `).join("")}</div>`;
 }
 
+function dealVisuals(deal) {
+  const sources = Array.isArray(deal.visuals) && deal.visuals.length
+    ? deal.visuals
+    : (Array.isArray(deal.components) ? deal.components.map(c => ({ label: c })) : []);
+
+  return sources.map(v => {
+    const label = typeof v === "string" ? v : (v.label || "");
+    const qty = typeof v === "object" && v.qty ? v.qty : "";
+    const image = productImageFor(label);
+    return { label, qty, image };
+  }).filter(v => v.label);
+}
+
+function shortDealLabel(label) {
+  let name = String(label)
+    .replace(/^\d+\s*×\s*/i, "")
+    .replace(/^Vaporesso\s+/i, "")
+    .replace(/^Elux Legend\s+/i, "")
+    .trim();
+
+  if (/xros\s*pro\s*6\.0\s*kit/i.test(name)) return "XROS Pro 6.0 Kit";
+  if (/xros\s*pods/i.test(name)) return "XROS Pods";
+  if (/nic\s*salts?/i.test(name)) return "Nic Salts";
+  if (/hayati.*(25k|dual|25000)/i.test(name) || /^hayati 25k$/i.test(name)) return "Hayati 25K";
+  if (/lost\s*mary/i.test(name)) return "Lost Mary";
+  if (/ske\s*crystal/i.test(name)) return "SKE Crystal";
+  return name;
+}
+
 function renderDeal(deal) {
   const displayName = deal.name;
   const prompts = escapeHtml((deal.prompts || []).join("||"));
-  const components = Array.isArray(deal.components) && deal.components.length
-    ? deal.components
-    : [deal.subline ? `${deal.name} ${deal.subline}` : deal.name];
+  const visuals = dealVisuals(deal);
+
+  const visualHtml = visuals.length
+    ? `<div class="deal-visuals">${visuals.map(v => {
+        const shortLabel = shortDealLabel(v.label);
+        return `
+        <div class="deal-visual">
+          <div class="deal-visual-img">
+            ${v.image
+              ? `<img src="${v.image}" alt="" loading="lazy">`
+              : `<span class="deal-visual-fallback">${escapeHtml(shortLabel.charAt(0))}</span>`}
+            ${v.qty ? `<span class="deal-visual-qty">${escapeHtml(v.qty)}</span>` : ""}
+          </div>
+          <span class="deal-visual-label">${escapeHtml(shortLabel)}</span>
+        </div>`;
+      }).join("")}</div>`
+    : "";
+
   return `
     <article class="deal-card">
-      <div class="deal-copy">
-        ${deal.bestValue ? `<span class="deal-best">Best Value</span>` : ""}
-        <strong>${escapeHtml(deal.name)}</strong>
-        <div class="deal-components">${components.map(component => `<span>${escapeHtml(component)}</span>`).join("")}</div>
+      <div class="deal-header">
+        <div class="deal-copy">
+          ${deal.bestValue ? `<span class="deal-best">Best Value</span>` : ""}
+          <strong>${escapeHtml(deal.name)}</strong>
+        </div>
+        <div class="deal-value">
+          <div class="deal-price">${escapeHtml(deal.price)}</div>
+          ${deal.saving ? `<small class="deal-saving">${escapeHtml(deal.saving)}</small>` : ""}
+        </div>
       </div>
-      <div class="deal-value">
-        <div class="deal-price">${escapeHtml(deal.price)}</div>
-        <small class="deal-saving">${escapeHtml(deal.saving || "Bundle")}</small>
-      </div>
+      ${visualHtml}
       <button class="quick-add" type="button" data-add="${escapeHtml(displayName)}" data-price="${escapeHtml(deal.price)}" data-prompts="${prompts}">Add Bundle</button>
     </article>
   `;
@@ -249,6 +344,8 @@ function closeCategory(section) {
 function toggleCategory(section) {
   const button = section.querySelector(".category-button");
   const content = section.querySelector(".category-content");
+  if (!button || !content) return;
+
   const opening = content.hidden;
   const anchorTop = button.getBoundingClientRect().top;
 
@@ -260,18 +357,30 @@ function toggleCategory(section) {
 
   button.setAttribute("aria-expanded", String(opening));
   section.classList.toggle("open", opening);
-  if (opening && !content.dataset.loaded) {
-    content.innerHTML = renderCategory(section.dataset.categorySection);
-    content.dataset.loaded = "true";
-  }
-  content.hidden = !opening;
 
-  // Keep the category the customer tapped in the same place on screen when
-  // an open category above it closes. This prevents the page from jumping.
   if (opening) {
-    const movedBy = button.getBoundingClientRect().top - anchorTop;
-    if (Math.abs(movedBy) > 1) window.scrollBy(0, movedBy);
+    if (!content.dataset.loaded) {
+      content.innerHTML = renderCategory(section.dataset.categorySection);
+      content.dataset.loaded = "true";
+    }
+    content.hidden = false;
+    requestAnimationFrame(() => {
+      const movedBy = button.getBoundingClientRect().top - anchorTop;
+      if (Math.abs(movedBy) > 1) window.scrollBy({ top: movedBy, behavior: "instant" });
+    });
+  } else {
+    content.hidden = true;
   }
+}
+
+function togglePouchGroup(group) {
+  const button = group.querySelector(".pouch-group-button");
+  const content = group.querySelector(".pouch-group-content");
+  if (!button || !content) return;
+  const opening = content.hidden;
+  content.hidden = !opening;
+  group.classList.toggle("open", opening);
+  button.setAttribute("aria-expanded", String(opening));
 }
 
 function toggleProduct(card) {
@@ -377,9 +486,11 @@ document.querySelectorAll("[data-scroll]").forEach(button => button.addEventList
 
 categoryList.addEventListener("click", event => {
   const categoryButton = event.target.closest(".category-button");
+  const pouchGroupButton = event.target.closest(".pouch-group-button");
   const productButton = event.target.closest(".product-button");
   const addButton = event.target.closest("[data-add]");
   if (categoryButton) { softTap(); toggleCategory(categoryButton.closest(".category")); return; }
+  if (pouchGroupButton) { softTap(); togglePouchGroup(pouchGroupButton.closest(".pouch-group")); return; }
   if (productButton) { softTap(); toggleProduct(productButton.closest(".product-card")); return; }
   if (addButton) {
     softTap();
