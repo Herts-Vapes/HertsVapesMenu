@@ -102,7 +102,7 @@ window.HV_INVENTORY = {
   salts: {
     title: "Nic Salts",
     items: [
-      { name: "Elux Legend Nic Salts", price: "£2.50", meta: "20mg • 23 flavours available", popular: true, flavours: ["Cherry Sour Raspberry", "Blackberry Ice", "Oasis", "Blue Razz Gummy", "Banana Ice", "Black Cherry", "Blueberry Cranberry Cherry", "Watermelon Ice", "Fizzy Cherry", "Strawberry Ice", "Strawberry Raspberry Cherry", "Mr Blue", "Lemon Lime", "Grape", "Pineapple Ice", "Gummy Bear", "Strawberry Ice Cream", "Triple Mango", "Triple Melon", "Fresh Mint", "Double Apple", "Juicy Peach", "Cherry Ice"] }
+      { name: "Elux Legend Nic Salts", price: "£2.50", meta: "20mg • 22 flavours available", popular: true, flavours: ["Blackberry Ice", "Oasis", "Blue Razz Gummy", "Banana Ice", "Black Cherry", "Blueberry Cranberry Cherry", "Watermelon Ice", "Fizzy Cherry", "Strawberry Ice", "Strawberry Raspberry Cherry", "Mr Blue", "Lemon Lime", "Grape", "Pineapple Ice", "Gummy Bear", "Strawberry Ice Cream", "Triple Mango", "Triple Melon", "Fresh Mint", "Double Apple", "Juicy Peach", "Cherry Ice"] }
     ]
   },
 
