@@ -196,6 +196,12 @@ function productMeta(product) {
 
   const count = product.flavours.length;
   const isCombination = /flavour combinations/i.test(rawMeta);
+  
+  // If meta already specifies the dual/flavour combinations count, use it as-is
+  if (isCombination && /dual flavour combinations/i.test(rawMeta)) {
+    return rawMeta;
+  }
+
   const countLabel = isCombination
     ? `${count} flavour ${count === 1 ? "combination" : "combinations"}`
     : `${count} ${count === 1 ? "flavour" : "flavours"} available`;
