@@ -20,6 +20,17 @@ window.HV_INVENTORY = {
         prompts: ["Kit colour", "Nic Salt 1", "Nic Salt 2", "Nic Salt 3", "Nic Salt 4"]
       },
       {
+        name: "Aura Bar Twist Deal",
+        bestValue: true,
+        components: ["4 × Aura Bar Twist 40k"],
+        price: "£30",
+        meta: "40k disposable bundle",
+        saving: "Save £10",
+        confirm: "Flavours confirmed in message",
+        visuals: [{ label: "Aura Bar Twist 40k", qty: "×4" }],
+        prompts: ["Device 1", "Device 2", "Device 3", "Device 4"]
+      },
+      {
         name: "XROS & Salts Bundle",
         components: ["1 × Vaporesso XROS Pro 6.0 Kit", "4 × Nic Salts"],
         price: "£30",
@@ -85,10 +96,11 @@ window.HV_INVENTORY = {
   disposable: {
     title: "Disposable Vapes",
     items: [
-      { name: "Lost Mary BM6000", price: "£10", meta: "7 flavours available", popular: true, flavours: ["Latte", "Triple Mango", "Cherry Cola", "Banana Volcano", "Summer Grape", "Blueberry Sour Raspberry", "Red Apple Ice"] },
+      { name: "Aura Bar Twist 40k", price: "£10", meta: "14 dual flavour combinations", popular: true, flavours: ["Blue sour raspberry / Mr Blue", "Blueberry cherry cranberry / Berry Blaze", "Blueberry raspberry / Summer Dream", "Fizzy cherry / Blue Razz Cherry", "Fruit bomb / Blue Razz Gummy Bear", "Grape berry burst / Cherry Berry", "Ice pop / Juicy Peach", "Juicy peach / Black Mamba", "Lemon lime / Strawberry Raspberry Cherry Ice", "Rainbow / Prime Special", "Sour pineapple / Rocky Candy Orange", "Spearmint / Fresh Mint", "Strawberry raspberry ice / Strawberry Gummy Bear", "Watermelon skittles / Strawberry Burst"] },
+      { name: "Lost Mary BM6000", price: "£10", meta: "10 flavours available", popular: true, flavours: ["Latte", "Triple Mango", "Cherry Cola", "Banana Volcano", "Summer Grape", "Blueberry Sour Raspberry", "Red Apple Ice", "Juicy Peach", "Miami Mint", "Strawberry Sour Raspberry"] },
       { name: "Hayati Dual Flavour 25000", price: "£15", meta: "6 flavour combinations", flavours: ["Kiwi Banana / Strawberry Banana", "Cherry Ice / Peach Mango", "Strawberry Ice / Strawberry Raspberry Ice", "Blueberry Cotton Candy / Raspberry Cotton Candy", "Grape Gummy Bear / Strawberry Gummy Bear", "Blueberry Raspberry / Mr Blue"] },
       { name: "Hayati Pro Max 6000", price: "£10", meta: "5 flavours available", flavours: ["Blue Razz Gummy Bear", "Green Grape & Green Apple", "Strawberry Watermelon", "Mr Blue", "Strawberry Hubba Bubba"] },
-      { name: "SKE Crystal 600", price: "£5", meta: "5 flavours available", flavours: ["Lemon Lime", "Cherry Ice", "Mr Blue", "Blueberry Sour Raspberry", "Pineapple Peach Mango"] },
+      { name: "SKE Crystal 600", price: "£5", meta: "5 flavours available", flavours: ["Lemon Lime", "Cherry Ice", "Mr Blue", "Blueberry Sour Raspberry", "Pineapple Peach Mango"] }
     ]
   },
 
@@ -102,7 +114,7 @@ window.HV_INVENTORY = {
   salts: {
     title: "Nic Salts",
     items: [
-      { name: "Elux Legend Nic Salts", price: "£2.50", meta: "20mg • 22 flavours available", popular: true, flavours: ["Blackberry Ice", "Oasis", "Blue Razz Gummy", "Banana Ice", "Black Cherry", "Blueberry Cranberry Cherry", "Watermelon Ice", "Fizzy Cherry", "Strawberry Ice", "Strawberry Raspberry Cherry", "Mr Blue", "Lemon Lime", "Grape", "Pineapple Ice", "Gummy Bear", "Strawberry Ice Cream", "Triple Mango", "Triple Melon", "Fresh Mint", "Double Apple", "Juicy Peach", "Cherry Ice"] }
+      { name: "Elux Legend Nic Salts", price: "£2.50", meta: "20mg • 30 flavours available", popular: true, flavours: ["Blackberry Ice", "Oasis", "Blue Razz Gummy", "Banana Ice", "Black Cherry", "Blueberry Cranberry Cherry", "Watermelon Ice", "Fizzy Cherry", "Strawberry Ice", "Strawberry Raspberry Cherry", "Mr Blue", "Lemon Lime", "Grape", "Pineapple Ice", "Gummy Bear", "Strawberry Ice Cream", "Triple Mango", "Triple Melon", "Fresh Mint", "Double Apple", "Juicy Peach", "Cherry Ice", "Blue Razz Cherry", "Blue Sour Raspberry", "Cherry Sour Raspberry", "Grape Gummy Bear", "Strawberry Kiwi", "Tiger Blood", "Strawberry Watermelon Bubblegum", "Blue Razz Bubblegum"] }
     ]
   },
 
