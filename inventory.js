@@ -82,13 +82,13 @@ window.HV_INVENTORY = {
       },
       {
         name: "SKE Crystal Deal",
-        components: ["4 × SKE Crystal 600"],
-        price: "£15",
+        components: ["6 × SKE Crystal 600"],
+        price: "£20",
         meta: "SKE 600 disposable bundle",
-        saving: "Save £5",
+        saving: "Save £10",
         confirm: "Flavours confirmed in message",
-        visuals: [{ label: "SKE Crystal 600", qty: "×4" }],
-        prompts: ["SKE 1", "SKE 2", "SKE 3", "SKE 4"]
+        visuals: [{ label: "SKE Crystal 600", qty: "×6" }],
+        prompts: ["SKE 1", "SKE 2", "SKE 3", "SKE 4", "SKE 5", "SKE 6"]
       }
     ]
   },
@@ -131,11 +131,11 @@ window.HV_INVENTORY = {
       { name: "Pablo Frosted Mint", meta: "50mg", pricing: [{ label: "1 Box", price: "£5" }, { label: "Pack of 4", price: "£15" }], saving: "Save £5" },
       { name: "Pablo Gold Edition Passion Fruit", meta: "17mg", pricing: [{ label: "1 Box", price: "£5" }, { label: "Pack of 4", price: "£15" }], saving: "Save £5" },
       { name: "Pablo Gold Edition Grape Ice", meta: "17mg", pricing: [{ label: "1 Box", price: "£5" }, { label: "Pack of 4", price: "£15" }], saving: "Save £5" },
-      { name: "Hayati Frosted Mint Nic Pouches", meta: "30mg", pricing: [{ label: "1 Box", price: "£5" }, { label: "Pack of 4", price: "£15" }], saving: "Save £5" },
-      { name: "Hayati Cola Nic Pouches", meta: "30mg", pricing: [{ label: "1 Box", price: "£5" }, { label: "Pack of 4", price: "£15" }], saving: "Save £5" },
-      { name: "Hayati Banana Ice Nic Pouches", meta: "30mg", pricing: [{ label: "1 Box", price: "£5" }, { label: "Pack of 4", price: "£15" }], saving: "Save £5" },
-      { name: "Hayati Ice Cold Nic Pouches", meta: "30mg", pricing: [{ label: "1 Box", price: "£5" }, { label: "Pack of 4", price: "£15" }], saving: "Save £5" },
-      { name: "Hayati Bubblegum Nic Pouches", meta: "30mg", pricing: [{ label: "1 Box", price: "£5" }, { label: "Pack of 4", price: "£15" }], saving: "Save £5" }
+      { name: "Hayati Frosted Mint", meta: "30mg", pricing: [{ label: "1 Box", price: "£5" }, { label: "Pack of 4", price: "£15" }], saving: "Save £5" },
+      { name: "Hayati Cola", meta: "30mg", pricing: [{ label: "1 Box", price: "£5" }, { label: "Pack of 4", price: "£15" }], saving: "Save £5" },
+      { name: "Hayati Banana Ice", meta: "30mg", pricing: [{ label: "1 Box", price: "£5" }, { label: "Pack of 4", price: "£15" }], saving: "Save £5" },
+      { name: "Hayati Ice Cold", meta: "30mg", pricing: [{ label: "1 Box", price: "£5" }, { label: "Pack of 4", price: "£15" }], saving: "Save £5" },
+      { name: "Hayati Bubblegum", meta: "30mg", pricing: [{ label: "1 Box", price: "£5" }, { label: "Pack of 4", price: "£15" }], saving: "Save £5" }
     ]
   },
 
