@@ -96,7 +96,7 @@ window.HV_INVENTORY = {
   disposable: {
     title: "Disposable Vapes",
     items: [
-      { name: "Lost Mary BM6000", price: "£10", meta: "7 flavours available", popular: true, flavours: ["Latte", "Cherry Cola", "Banana Volcano", "Blueberry Sour Raspberry", "Red Apple Ice", "Miami Mint", "Strawberry Sour Raspberry"] },
+      { name: "Lost Mary BM6000", price: "£10", meta: "6 flavours available", popular: true, flavours: ["Latte", "Banana Volcano", "Blueberry Sour Raspberry", "Red Apple Ice", "Miami Mint", "Strawberry Sour Raspberry"] },
       { name: "Aura Bar Twist 40k", price: "£10", meta: "14 dual flavour combinations", popular: true, flavours: ["Blue sour raspberry ↔ Mr Blue", "Blueberry cherry cranberry ↔ Berry Blaze", "Blueberry raspberry ↔ Summer Dream", "Fizzy cherry ↔ Blue Razz Cherry", "Fruit bomb ↔ Blue Razz Gummy Bear", "Grape berry burst ↔ Cherry Berry", "Ice pop ↔ Juicy Peach", "Juicy peach ↔ Black Mamba", "Lemon lime ↔ Strawberry Raspberry Cherry Ice", "Rainbow ↔ Prime Special", "Sour pineapple ↔ Rocky Candy Orange", "Spearmint ↔ Fresh Mint", "Strawberry raspberry ice ↔ Strawberry Gummy Bear", "Watermelon skittles ↔ Strawberry Burst"] },
       { name: "Hayati Dual Flavour 25000", price: "£15", meta: "6 flavour combinations", flavours: ["Kiwi Banana ↔ Strawberry Banana", "Cherry Ice ↔ Peach Mango", "Strawberry Ice ↔ Strawberry Raspberry Ice", "Blueberry Cotton Candy ↔ Raspberry Cotton Candy", "Grape Gummy Bear ↔ Strawberry Gummy Bear", "Blueberry Raspberry ↔ Mr Blue"] },
       { name: "Hayati Pro Max 6000", price: "£10", meta: "3 flavours available", flavours: ["Green Grape & Green Apple", "Strawberry Watermelon", "Strawberry Hubba Bubba"] },
