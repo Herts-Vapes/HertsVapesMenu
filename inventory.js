@@ -96,10 +96,10 @@ window.HV_INVENTORY = {
   disposable: {
     title: "Disposable Vapes",
     items: [
-      { name: "Lost Mary BM6000", price: "£10", meta: "4 flavours available", popular: true, flavours: ["Latte", "Banana Volcano", "Miami Mint", "Strawberry Sour Raspberry"] },
+      { name: "Lost Mary BM6000", price: "£10", meta: "12 flavours available", popular: true, flavours: ["Latte", "Banana Volcano", "Miami Mint", "Strawberry Sour Raspberry", "Triple Melon", "Triple Mango", "Cherry Ice", "Blueberry Sour Raspberry", "Mad Blue", "Strawberry Raspberry Blackberry", "Double Apple", "Strawberry Ice"] },
       { name: "Aura Bar Twist 40k", price: "£10", meta: "14 dual flavour combinations", popular: true, flavours: ["Blue sour raspberry ↔ Mr Blue", "Blueberry cherry cranberry ↔ Berry Blaze", "Blueberry raspberry ↔ Summer Dream", "Fizzy cherry ↔ Blue Razz Cherry", "Fruit bomb ↔ Blue Razz Gummy Bear", "Grape berry burst ↔ Cherry Berry", "Ice pop ↔ Juicy Peach", "Juicy peach ↔ Black Mamba", "Lemon lime ↔ Strawberry Raspberry Cherry Ice", "Rainbow ↔ Prime Special", "Sour pineapple ↔ Rocky Candy Orange", "Spearmint ↔ Fresh Mint", "Strawberry raspberry ice ↔ Strawberry Gummy Bear", "Watermelon skittles ↔ Strawberry Burst"] },
       { name: "Hayati Dual Flavour 25000", price: "£15", meta: "6 flavour combinations", flavours: ["Kiwi Banana ↔ Strawberry Banana", "Cherry Ice ↔ Peach Mango", "Strawberry Ice ↔ Strawberry Raspberry Ice", "Blueberry Cotton Candy ↔ Raspberry Cotton Candy", "Grape Gummy Bear ↔ Strawberry Gummy Bear", "Blueberry Raspberry ↔ Mr Blue"] },
-      { name: "Hayati Pro Max 6000", price: "£10", meta: "3 flavours available", flavours: ["Green Grape & Green Apple", "Strawberry Watermelon", "Strawberry Hubba Bubba"] },
+      { name: "Hayati Pro Max 6000", price: "£10", meta: "6 flavours available", flavours: ["Strawberry Watermelon", "Strawberry Hubba Bubba", "Blackberry Raspberry", "Strawberry Gummy Bear", "Pink Lemonade", "Blueberry Mint"] },
       { name: "SKE Crystal 600", price: "£5", meta: "5 flavours available", flavours: ["Lemon Lime", "Cherry Ice", "Mr Blue", "Blueberry Sour Raspberry", "Pineapple Peach Mango"] }
     ]
   },
@@ -114,7 +114,7 @@ window.HV_INVENTORY = {
   salts: {
     title: "Nic Salts",
     items: [
-      { name: "Elux Legend Nic Salts", price: "£2.50", meta: "20mg • 29 flavours available", popular: true, flavours: ["Blackberry Ice", "Oasis", "Blue Razz Gummy", "Banana Ice", "Black Cherry", "Blueberry Cranberry Cherry", "Watermelon Ice", "Fizzy Cherry", "Strawberry Ice", "Mr Blue", "Lemon Lime", "Grape", "Pineapple Ice", "Gummy Bear", "Strawberry Ice Cream", "Triple Mango", "Triple Melon", "Fresh Mint", "Double Apple", "Juicy Peach", "Cherry Ice", "Blue Razz Cherry", "Blue Sour Raspberry", "Cherry Sour Raspberry", "Grape Gummy Bear", "Strawberry Kiwi", "Tiger Blood", "Strawberry Watermelon Bubblegum", "Blue Razz Bubblegum"] }
+      { name: "Elux Legend Nic Salts", price: "£2.50", meta: "20mg • 30 flavours available", popular: true, flavours: ["Blackberry Ice", "Oasis", "Blue Razz Gummy", "Banana Ice", "Black Cherry", "Blueberry Cranberry Cherry", "Watermelon Ice", "Fizzy Cherry", "Strawberry Ice", "Mr Blue", "Lemon Lime", "Grape", "Pineapple Ice", "Gummy Bear", "Strawberry Ice Cream", "Triple Mango", "Triple Melon", "Fresh Mint", "Double Apple", "Juicy Peach", "Cherry Ice", "Blue Razz Cherry", "Blue Sour Raspberry", "Cherry Sour Raspberry", "Grape Gummy Bear", "Strawberry Kiwi", "Tiger Blood", "Strawberry Watermelon Bubblegum", "Blue Razz Bubblegum", "Strawberry Raspberry Cherry"] }
     ]
   },
 
