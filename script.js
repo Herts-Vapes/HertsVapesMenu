@@ -124,11 +124,12 @@ function renderCategories() {
 }
 
 function groupPouches(items) {
-  const groups = { pablo: [], hayati: [], other: [] };
+  const groups = { pablo: [], hayati: [], velo: [], other: [] };
   (items || []).forEach(item => {
     const name = String(item.name || "").toLowerCase();
     if (name.includes("pablo")) groups.pablo.push(item);
     else if (name.includes("hayati")) groups.hayati.push(item);
+    else if (name.includes("velo")) groups.velo.push(item);
     else groups.other.push(item);
   });
   return groups;
@@ -163,6 +164,7 @@ function renderCategory(key) {
     return [
       renderPouchGroup("Pablo", groups.pablo, "pablopouch.png.png"),
       renderPouchGroup("Hayati", groups.hayati, "hayati-nic-pouch.png"),
+      renderPouchGroup("VELO", groups.velo, "velopouch.png.png"),
       ...groups.other.map(renderProduct)
     ].join("");
   }
