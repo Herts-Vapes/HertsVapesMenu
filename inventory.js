@@ -96,18 +96,19 @@ window.HV_INVENTORY = {
   disposable: {
     title: "Disposable Vapes",
     items: [
-      { name: "Lost Mary BM6000", price: "£10", meta: "5 flavours available", popular: true, flavours: ["Latte", "Banana Volcano", "Triple Melon", "Triple Mango", "Double Apple"] },
+      { name: "Lost Mary BM6000", price: "£10", meta: "16 flavours available", popular: true, flavours: ["Banana Volcano", "Blueberry Cherry Cranberry", "Cherry Peach Lemonade", "Fizzy Cherry", "Juicy Peach", "Latte", "Lime Mint", "Miami Mint", "Mr Blue", "Pineapple Passion Fruit", "Strawberry Raspberry Cherry Ice", "Strawberry Watermelon", "Triple Mango", "Triple Melon", "Tropical Punch", "Watermelon Ice"] },
       { name: "Aura Bar Twist 40k", price: "£10", meta: "13 dual flavour combinations", popular: true, flavours: ["Blueberry cherry cranberry ↔ Berry Blaze", "Blueberry raspberry ↔ Summer Dream", "Fizzy cherry ↔ Blue Razz Cherry", "Fruit bomb ↔ Blue Razz Gummy Bear", "Grape berry burst ↔ Cherry Berry", "Juicy peach ↔ Black Mamba", "Lemon lime ↔ Strawberry Raspberry Cherry Ice", "Rainbow ↔ Prime Special", "Sour pineapple ↔ Rocky Candy Orange", "Spearmint ↔ Fresh Mint", "Strawberry raspberry ice ↔ Strawberry Gummy Bear", "Watermelon skittles ↔ Strawberry Burst", "Blue Sour Raspberry ↔ Mr Blue"] },
       { name: "Hayati Dual Flavour 25000", price: "£15", meta: "5 flavour combinations", flavours: ["Kiwi Banana ↔ Strawberry Banana", "Cherry Ice ↔ Peach Mango", "Strawberry Ice ↔ Strawberry Raspberry Ice", "Blueberry Cotton Candy ↔ Raspberry Cotton Candy", "Blueberry Raspberry ↔ Mr Blue"] },
-      { name: "Hayati Pro Max 6000", price: "£10", meta: "4 flavours available", flavours: ["Strawberry Hubba Bubba", "Blackberry Raspberry", "Strawberry Gummy Bear", "Blueberry Mint"] },
-      { name: "SKE Crystal 600", price: "£5", meta: "5 flavours available", flavours: ["Lemon Lime", "Cherry Ice", "Mr Blue", "Blueberry Sour Raspberry", "Pineapple Peach Mango"] }
+      { name: "Hayati Pro Max 6000", price: "£10", meta: "5 flavours available", flavours: ["Blackberry Raspberry", "Blueberry Mint", "Cherry Sour Raspberry", "Passion Fruit Orange", "Peach Gummy Bear"] },
+      { name: "SKE Crystal 600", price: "£5", meta: "4 flavours available", flavours: ["Cherry Ice", "Lemon Lime", "Mr Blue", "Pineapple Peach Mango"] }
     ]
   },
 
   podkits: {
     title: "Pod Kits",
     items: [
-      { name: "Vaporesso XROS Pro 6.0 Kit", price: "£25", meta: "New • Includes 2 pods", details: ["Cosmic Black", "Abyssal Blue"] }
+      { name: "Vaporesso XROS Pro 6.0 Kit", price: "£25", meta: "New • Includes 2 pods", details: ["Cosmic Black", "Abyssal Blue"] },
+      { name: "Vaporesso XROS Pro 2.0 Kit", price: "£25", meta: "2 colours available", details: ["Glittering Black", "Sunlight Silver"] }
     ]
   },
 
@@ -131,11 +132,13 @@ window.HV_INVENTORY = {
       { name: "Pablo Frosted Mint", meta: "50mg", pricing: [{ label: "1 Box", price: "£5" }, { label: "Pack of 4", price: "£15" }], saving: "Save £5" },
       { name: "Pablo Gold Edition Passion Fruit", meta: "17mg", pricing: [{ label: "1 Box", price: "£5" }, { label: "Pack of 4", price: "£15" }], saving: "Save £5" },
       { name: "Pablo Gold Edition Grape Ice", meta: "17mg", pricing: [{ label: "1 Box", price: "£5" }, { label: "Pack of 4", price: "£15" }], saving: "Save £5" },
+      { name: "Pablo Gold Edition Blue Raspberry", meta: "17mg", pricing: [{ label: "1 Box", price: "£5" }, { label: "Pack of 4", price: "£15" }], saving: "Save £5" },
       { name: "Hayati Frosted Mint", meta: "30mg", pricing: [{ label: "1 Box", price: "£5" }, { label: "Pack of 4", price: "£15" }], saving: "Save £5" },
       { name: "Hayati Cola", meta: "30mg", pricing: [{ label: "1 Box", price: "£5" }, { label: "Pack of 4", price: "£15" }], saving: "Save £5" },
       { name: "Hayati Banana Ice", meta: "30mg", pricing: [{ label: "1 Box", price: "£5" }, { label: "Pack of 4", price: "£15" }], saving: "Save £5" },
       { name: "Hayati Ice Cold", meta: "30mg", pricing: [{ label: "1 Box", price: "£5" }, { label: "Pack of 4", price: "£15" }], saving: "Save £5" },
-      { name: "Hayati Bubblegum", meta: "30mg", pricing: [{ label: "1 Box", price: "£5" }, { label: "Pack of 4", price: "£15" }], saving: "Save £5" }
+      { name: "Hayati Bubblegum", meta: "30mg", pricing: [{ label: "1 Box", price: "£5" }, { label: "Pack of 4", price: "£15" }], saving: "Save £5" },
+      { name: "VELO Orange Ice", meta: "10mg", pricing: [{ label: "1 Box", price: "£5" }, { label: "Pack of 4", price: "£15" }], saving: "Save £5" }
     ]
   },
 
