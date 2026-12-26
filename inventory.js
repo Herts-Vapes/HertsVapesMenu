@@ -1,4 +1,7 @@
 /* Herts Vapes inventory data. IMPORTANT: preserve this stock exactly during design/function updates. Only change stock when explicitly requested. */
+// Set to true when the XROS Pro 6.0 Kit is back in stock.
+const xros6InStock = false;
+
 window.HV_INVENTORY = {
   special: {
     title: "Special Deals",
@@ -115,7 +118,7 @@ window.HV_INVENTORY = {
   salts: {
     title: "Nic Salts",
     items: [
-      { name: "Elux Legend Nic Salts", price: "£2.50", meta: "20mg • 30 flavours available", popular: true, flavours: ["Blackberry Ice", "Oasis", "Blue Razz Gummy", "Banana Ice", "Black Cherry", "Blueberry Cranberry Cherry", "Watermelon Ice", "Fizzy Cherry", "Strawberry Ice", "Mr Blue", "Lemon Lime", "Grape", "Pineapple Ice", "Gummy Bear", "Strawberry Ice Cream", "Triple Mango", "Triple Melon", "Double Apple", "Juicy Peach", "Cherry Ice", "Blue Razz Cherry", "Blue Sour Raspberry", "Cherry Sour Raspberry", "Grape Gummy Bear", "Strawberry Kiwi", "Tiger Blood", "Strawberry Watermelon Bubblegum", "Blue Razz Bubblegum", "Strawberry Raspberry Cherry"] }
+      { name: "Elux Legend Nic Salts", price: "£2.50", meta: "20mg • 28 flavours available", popular: true, flavours: ["Blackberry Ice", "Oasis", "Blue Razz Gummy", "Banana Ice", "Black Cherry", "Blueberry Cranberry Cherry", "Watermelon Ice", "Strawberry Ice", "Mr Blue", "Lemon Lime", "Grape", "Pineapple Ice", "Gummy Bear", "Strawberry Ice Cream", "Triple Mango", "Triple Melon", "Double Apple", "Juicy Peach", "Cherry Ice", "Blue Razz Cherry", "Blue Sour Raspberry", "Cherry Sour Raspberry", "Grape Gummy Bear", "Strawberry Kiwi", "Tiger Blood", "Strawberry Watermelon Bubblegum", "Blue Razz Bubblegum", "Strawberry Raspberry Cherry"] }
     ]
   },
 
@@ -155,3 +158,14 @@ window.HV_INVENTORY = {
     link: "https://wa.me/447885752823?text=Hi%20Herts%20Vapes%2C%0A%0AI%27m%20interested%20in%20your%20bulk%20prices.%0A%0AProducts%20I%27m%20interested%20in%3A%0A%0A%E2%80%A2"
   }
 };
+
+
+// Hide the 6.0 kit and bundles that require it while it is out of stock.
+// All original product and bundle details remain above for easy restocking.
+if (!xros6InStock) {
+  const unavailableKit = "Vaporesso XROS Pro 6.0 Kit";
+  window.HV_INVENTORY.podkits.items = window.HV_INVENTORY.podkits.items.filter(item => item.name !== unavailableKit);
+  window.HV_INVENTORY.special.items = window.HV_INVENTORY.special.items.filter(deal =>
+    !(deal.components || []).some(component => component.includes(unavailableKit))
+  );
+}
