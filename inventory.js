@@ -1,6 +1,6 @@
 /* Herts Vapes inventory data. IMPORTANT: preserve this stock exactly during design/function updates. Only change stock when explicitly requested. */
 // Set to true when the XROS Pro 6.0 Kit is back in stock.
-const xros6InStock = false;
+const xros6InStock = true;
 
 window.HV_INVENTORY = {
   special: {
@@ -100,10 +100,10 @@ window.HV_INVENTORY = {
     title: "Disposable Vapes",
     items: [
       { name: "Lost Mary BM6000", price: "£10", meta: "15 flavours available", popular: true, flavours: ["Banana Volcano", "Blue Sour Raspberry", "Blueberry Cherry Cranberry", "Cherry Peach Lemonade", "Fizzy Cherry", "Latte", "Lime Mint", "Mr Blue", "Pineapple Passion Fruit", "Strawberry Raspberry Cherry Ice", "Strawberry Watermelon", "Triple Mango", "Triple Melon", "Tropical Punch", "Watermelon Ice"] },
-      { name: "Lost Mary BM600", price: "£5", meta: "3 flavours available", flavours: ["Strawberry Banana", "Cherry Ice", "Tropical Punch"] },
       { name: "Aura Bar Twist 40k", price: "£10", meta: "13 dual flavour combinations", popular: true, flavours: ["Blueberry cherry cranberry ↔ Berry Blaze", "Blueberry raspberry ↔ Summer Dream", "Fizzy cherry ↔ Blue Razz Cherry", "Fruit bomb ↔ Blue Razz Gummy Bear", "Grape berry burst ↔ Cherry Berry", "Juicy peach ↔ Black Mamba", "Lemon lime ↔ Strawberry Raspberry Cherry Ice", "Rainbow ↔ Prime Special", "Sour pineapple ↔ Rocky Candy Orange", "Spearmint ↔ Fresh Mint", "Strawberry raspberry ice ↔ Strawberry Gummy Bear", "Watermelon skittles ↔ Strawberry Burst", "Blue Sour Raspberry ↔ Mr Blue"] },
       { name: "Hayati Dual Flavour 25000", price: "£15", meta: "5 flavour combinations", flavours: ["Kiwi Banana ↔ Strawberry Banana", "Cherry Ice ↔ Peach Mango", "Strawberry Ice ↔ Strawberry Raspberry Ice", "Blueberry Raspberry ↔ Mr Blue", "Grape Gummy Bear ↔ Blue Razz Gummy Bear"] },
       { name: "Hayati Pro Max 6000", price: "£10", meta: "5 flavours available", flavours: ["Blackberry Raspberry", "Blueberry Mint", "Cherry Sour Raspberry", "Passion Fruit Orange", "Peach Gummy Bear"] },
+      { name: "Lost Mary BM600", price: "£5", meta: "3 flavours available", flavours: ["Strawberry Banana", "Cherry Ice", "Tropical Punch"] },
       { name: "SKE Crystal 600", price: "£5", meta: "2 flavours available", flavours: ["Lemon Lime", "Pineapple Peach Mango"] }
     ]
   },
