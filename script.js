@@ -174,6 +174,7 @@ function renderCategory(key) {
 function productImageFor(name) {
   const key = String(name).toLowerCase();
   if (key.includes("aura bar twist 40k")) return "aura-twist-40k.png";
+  if (key.includes("lost mary bm600") && !key.includes("6000")) return "lostmary600.png";
   if (key.includes("lost mary")) return "lostmary.png.png";
   if (key.includes("hayati dual") || key.includes("hayati 25k") || key.includes("hayati25k") || key.includes("25000")) return "hayati25k.png.png";
   if (key.includes("hayati pro")) return "hayati6000.png.png";

@@ -100,8 +100,9 @@ window.HV_INVENTORY = {
     title: "Disposable Vapes",
     items: [
       { name: "Lost Mary BM6000", price: "£10", meta: "15 flavours available", popular: true, flavours: ["Banana Volcano", "Blue Sour Raspberry", "Blueberry Cherry Cranberry", "Cherry Peach Lemonade", "Fizzy Cherry", "Latte", "Lime Mint", "Mr Blue", "Pineapple Passion Fruit", "Strawberry Raspberry Cherry Ice", "Strawberry Watermelon", "Triple Mango", "Triple Melon", "Tropical Punch", "Watermelon Ice"] },
+      { name: "Lost Mary BM600", price: "£5", meta: "3 flavours available", flavours: ["Strawberry Banana", "Cherry Ice", "Tropical Punch"] },
       { name: "Aura Bar Twist 40k", price: "£10", meta: "13 dual flavour combinations", popular: true, flavours: ["Blueberry cherry cranberry ↔ Berry Blaze", "Blueberry raspberry ↔ Summer Dream", "Fizzy cherry ↔ Blue Razz Cherry", "Fruit bomb ↔ Blue Razz Gummy Bear", "Grape berry burst ↔ Cherry Berry", "Juicy peach ↔ Black Mamba", "Lemon lime ↔ Strawberry Raspberry Cherry Ice", "Rainbow ↔ Prime Special", "Sour pineapple ↔ Rocky Candy Orange", "Spearmint ↔ Fresh Mint", "Strawberry raspberry ice ↔ Strawberry Gummy Bear", "Watermelon skittles ↔ Strawberry Burst", "Blue Sour Raspberry ↔ Mr Blue"] },
-      { name: "Hayati Dual Flavour 25000", price: "£15", meta: "3 flavour combinations", flavours: ["Kiwi Banana ↔ Strawberry Banana", "Cherry Ice ↔ Peach Mango", "Strawberry Ice ↔ Strawberry Raspberry Ice"] },
+      { name: "Hayati Dual Flavour 25000", price: "£15", meta: "5 flavour combinations", flavours: ["Kiwi Banana ↔ Strawberry Banana", "Cherry Ice ↔ Peach Mango", "Strawberry Ice ↔ Strawberry Raspberry Ice", "Blueberry Raspberry ↔ Mr Blue", "Grape Gummy Bear ↔ Blue Razz Gummy Bear"] },
       { name: "Hayati Pro Max 6000", price: "£10", meta: "5 flavours available", flavours: ["Blackberry Raspberry", "Blueberry Mint", "Cherry Sour Raspberry", "Passion Fruit Orange", "Peach Gummy Bear"] },
       { name: "SKE Crystal 600", price: "£5", meta: "2 flavours available", flavours: ["Lemon Lime", "Pineapple Peach Mango"] }
     ]
@@ -110,7 +111,7 @@ window.HV_INVENTORY = {
   podkits: {
     title: "Pod Kits",
     items: [
-      { name: "Vaporesso XROS Pro 6.0 Kit", price: "£25", meta: "New • Includes 2 pods", details: ["Cosmic Black", "Abyssal Blue"] },
+      { name: "Vaporesso XROS Pro 6.0 Kit", price: "£25", meta: "New • Includes 2 pods", details: ["Cosmic Black", "Carbon Fibre Grey"] },
       { name: "Vaporesso XROS Pro 2.0 Kit", price: "£25", meta: "2 colours available", details: ["Glittering Black", "Sunlight Silver"] }
     ]
   },
@@ -118,7 +119,7 @@ window.HV_INVENTORY = {
   salts: {
     title: "Nic Salts",
     items: [
-      { name: "Elux Legend Nic Salts", price: "£2.50", meta: "20mg • 27 flavours available", popular: true, flavours: ["Blackberry Ice", "Oasis", "Blue Razz Gummy", "Banana Ice", "Black Cherry", "Blueberry Cranberry Cherry", "Watermelon Ice", "Strawberry Ice", "Mr Blue", "Lemon Lime", "Grape", "Pineapple Ice", "Gummy Bear", "Strawberry Ice Cream", "Triple Mango", "Triple Melon", "Double Apple", "Juicy Peach", "Cherry Ice", "Blue Razz Cherry", "Cherry Sour Raspberry", "Grape Gummy Bear", "Strawberry Kiwi", "Tiger Blood", "Strawberry Watermelon Bubblegum", "Blue Razz Bubblegum", "Strawberry Raspberry Cherry"] }
+      { name: "Elux Legend Nic Salts", price: "£2.50", meta: "20mg • 30 flavours available", popular: true, flavours: ["Blackberry Ice", "Oasis", "Blue Razz Gummy", "Banana Ice", "Black Cherry", "Blueberry Cranberry Cherry", "Watermelon Ice", "Strawberry Ice", "Mr Blue", "Lemon Lime", "Grape", "Pineapple Ice", "Gummy Bear", "Strawberry Ice Cream", "Triple Mango", "Triple Melon", "Double Apple", "Juicy Peach", "Cherry Ice", "Blue Razz Cherry", "Cherry Sour Raspberry", "Grape Gummy Bear", "Strawberry Kiwi", "Tiger Blood", "Strawberry Watermelon Bubblegum", "Blue Razz Bubblegum", "Strawberry Raspberry Cherry", "Fizzy Cherry", "Blueberry Sour Raspberry", "Fresh Mint"] }
     ]
   },
 
@@ -133,7 +134,6 @@ window.HV_INVENTORY = {
     title: "Nicotine Pouches",
     items: [
       { name: "Pablo Frosted Mint", meta: "50mg", pricing: [{ label: "1 Box", price: "£5" }, { label: "Pack of 4", price: "£15" }], saving: "Save £5" },
-      { name: "Pablo Gold Edition Passion Fruit", meta: "17mg", pricing: [{ label: "1 Box", price: "£5" }, { label: "Pack of 4", price: "£15" }], saving: "Save £5" },
       { name: "Pablo Gold Edition Grape Ice", meta: "17mg", pricing: [{ label: "1 Box", price: "£5" }, { label: "Pack of 4", price: "£15" }], saving: "Save £5" },
       { name: "Pablo Gold Edition Blue Raspberry", meta: "17mg", pricing: [{ label: "1 Box", price: "£5" }, { label: "Pack of 4", price: "£15" }], saving: "Save £5" },
       { name: "Hayati Frosted Mint", meta: "30mg", pricing: [{ label: "1 Box", price: "£5" }, { label: "Pack of 4", price: "£15" }], saving: "Save £5" },
